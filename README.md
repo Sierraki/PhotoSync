@@ -18,6 +18,8 @@
 </p>
 
 <p align="center">
+  <a href="#下载与启动"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E9%87%8F-%E6%9A%82%E6%97%A0%E7%BB%9F%E8%AE%A1-64748b" alt="下载量暂无统计"></a>
+  <a href="https://github.com/Sierraki/PhotoSync/commits/main/"><img src="https://img.shields.io/github/last-commit/Sierraki/PhotoSync/main?display_timestamp=committer&amp;label=%E6%9C%80%E5%90%8E%E6%9B%B4%E6%96%B0" alt="最后更新"></a>
   <a href="https://github.com/Sierraki/PhotoSync/stargazers"><img src="https://img.shields.io/github/stars/Sierraki/PhotoSync?style=flat&amp;label=Stars" alt="GitHub Star 数"></a>
   <a href="#下载与启动"><img src="https://img.shields.io/badge/Windows-x64-0078d4" alt="支持 Windows x64"></a>
   <a href="#下载与启动"><img src="https://img.shields.io/badge/Android-8.0%2B-3ddc84" alt="支持 Android 8.0 及以上"></a>
@@ -30,9 +32,9 @@
 
 | 版本 | 直接下载 | 怎么用 |
 | --- | --- | --- |
-| **Windows 网页端** | [PhotoSync-Web-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Web/PhotoSync-Web-Windows-x64.exe) | 双击启动本地服务，在默认浏览器使用。保持控制台窗口打开，输入 `quit` 可退出。 |
-| **Windows 桌面端** | [PhotoSync-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Desktop/PhotoSync-Windows-x64.exe) | 双击在独立窗口使用。需要 Microsoft Edge WebView2 运行时。 |
-| **Android 手机端** | [PhotoSync-Android-2.0-debug.apk](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Android/PhotoSync-Android-2.0-debug.apk) | Android 8.0 或更高版本可安装。目前提供调试签名试用版。 |
+| **网页端** | [PhotoSync-Web-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Web/PhotoSync-Web-Windows-x64.exe) | 双击启动本地服务，在默认浏览器使用。保持控制台窗口打开，输入 `quit` 可退出。 |
+| **桌面端** | [PhotoSync-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Desktop/PhotoSync-Windows-x64.exe) | 双击在独立窗口使用。需要 Microsoft Edge WebView2 运行时。 |
+| **手机端** | [PhotoSync-Android-2.0-debug.apk](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Android/PhotoSync-Android-2.0-debug.apk) | Android 8.0 或更高版本可安装。目前提供调试签名试用版。 |
 
 </div>
 

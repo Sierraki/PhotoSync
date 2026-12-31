@@ -33,7 +33,7 @@
 | 版本 | 直接下载 | 怎么用 |
 | --- | --- | --- |
 | **Windows&nbsp;网&#8288;页&#8288;端** | [PhotoSync-Web-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Web/PhotoSync-Web-Windows-x64.exe) | 双击启动本地服务，在默认浏览器使用。保持控制台窗口打开，输入 `quit` 可退出。 |
-| **Windows&nbsp;桌&#8288;面&#8288;端** | [PhotoSync-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Desktop/PhotoSync-Windows-x64.exe) | 双击在独立窗口使用。需要 Microsoft Edge WebView2 运行时。 |
+| **Windows&nbsp;桌&#8288;面&#8288;端** | [PhotoSync.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/desktop/output/PhotoSync.exe) | 双击在独立窗口使用。需要 Microsoft Edge WebView2 运行时。 |
 | **Android&nbsp;手&#8288;机&#8288;端** | [PhotoSync-Android-2.0-debug.apk](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Android/PhotoSync-Android-2.0-debug.apk) | Android 8.0 或更高版本可安装。目前提供调试签名试用版。 |
 
 </div>
@@ -58,16 +58,16 @@
 
 ### USB 有线连接
 
-USB 同步需要 Android SDK Platform-Tools 提供的 ADB。
+USB 同步使用 Android SDK Platform-Tools 中的 ADB。
 
-- **网页端**需要从 Google 官网自行下载并解压 Platform-Tools。 [下载 Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
-- **桌面端**可使用内置 Platform-Tools 的版本，内置版本固定为 36.0.2。上方下载表中的桌面包使用外置 ADB，需要自行下载并解压 Platform-Tools。 [下载内置版桌面端](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/desktop/output/PhotoSync.exe)
+- **Windows 网页端**需要自行下载并解压 Platform-Tools，再在 **应用设置 → ADB 路径** 中选择包含 `adb.exe` 的文件夹。 [下载 Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+- **Windows 桌面端**内置固定版本的 Platform-Tools（36.0.2）。桌面端优先使用你设置的外部 ADB。未设置外部路径、路径无效或在指定位置找不到 `adb.exe` 时，会自动使用内置 ADB。
 
-1. 使用外置 ADB 时，在电脑端 **应用设置 → ADB 路径** 中选择包含 `adb.exe` 的目录并保存。
-2. 在 Android 手机上开启 **USB 调试**，用支持数据传输的 USB 线连接电脑，并在手机上允许该电脑调试。
-3. 在电脑端选 **有线 ADB**。如果连接了多台设备，从 **USB 设备** 列表选择这次要同步的手机。连接成功后，选择 **增量同步** 或 **全量同步**。
+1. 在 Android 手机上开启 **USB 调试**，用支持数据传输的 USB 线连接电脑，并在手机上允许该电脑调试。
+2. 在电脑端选 **有线 ADB**。如果连接了多台设备，从 **USB 设备** 列表选择这次要同步的手机。
+3. 连接成功后，选择 **增量同步** 或 **全量同步**。
 
-如果 USB 有线连接无法使用，可以从 Google 官网下载最新版 Platform-Tools，解压后按第 1 步设置新路径，再刷新设备。桌面内置版也会优先使用设置里的外置 ADB。 [下载最新版 Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+如果 USB 连接仍然失败，可以下载新版 Platform-Tools，解压后在 **应用设置 → ADB 路径** 中选择新版 `adb.exe` 所在的文件夹，保存后刷新设备。 [下载最新版 Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
 
 ## 问题反馈
 

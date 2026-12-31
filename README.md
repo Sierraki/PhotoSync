@@ -32,9 +32,9 @@
 
 | 版本 | 直接下载 | 怎么用 |
 | --- | --- | --- |
-| **网&#8288;页&#8288;端** | [PhotoSync-Web-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Web/PhotoSync-Web-Windows-x64.exe) | 双击启动本地服务，在默认浏览器使用。保持控制台窗口打开，输入 `quit` 可退出。 |
-| **桌&#8288;面&#8288;端** | [PhotoSync-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Desktop/PhotoSync-Windows-x64.exe) | 双击在独立窗口使用。需要 Microsoft Edge WebView2 运行时。 |
-| **手&#8288;机&#8288;端** | [PhotoSync-Android-2.0-debug.apk](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Android/PhotoSync-Android-2.0-debug.apk) | Android 8.0 或更高版本可安装。目前提供调试签名试用版。 |
+| **Windows&nbsp;网&#8288;页&#8288;端** | [PhotoSync-Web-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Web/PhotoSync-Web-Windows-x64.exe) | 双击启动本地服务，在默认浏览器使用。保持控制台窗口打开，输入 `quit` 可退出。 |
+| **Windows&nbsp;桌&#8288;面&#8288;端** | [PhotoSync-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Desktop/PhotoSync-Windows-x64.exe) | 双击在独立窗口使用。需要 Microsoft Edge WebView2 运行时。 |
+| **Android&nbsp;手&#8288;机&#8288;端** | [PhotoSync-Android-2.0-debug.apk](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Android/PhotoSync-Android-2.0-debug.apk) | Android 8.0 或更高版本可安装。目前提供调试签名试用版。 |
 
 </div>
 

@@ -58,9 +58,16 @@
 
 ### USB 有线连接
 
-1. 在电脑上解压 Android SDK Platform-Tools。在电脑端 **应用设置 → ADB 路径** 中选择包含 `adb.exe` 的目录并保存。 [下载 Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+USB 同步需要 Android SDK Platform-Tools 提供的 ADB。
+
+- **网页端**需要从 Google 官网自行下载并解压 Platform-Tools。 [下载 Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+- **桌面端**可使用内置 Platform-Tools 的版本，内置版本固定为 36.0.2。上方下载表中的桌面包使用外置 ADB，需要自行下载并解压 Platform-Tools。 [下载内置版桌面端](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/desktop/output/PhotoSync.exe)
+
+1. 使用外置 ADB 时，在电脑端 **应用设置 → ADB 路径** 中选择包含 `adb.exe` 的目录并保存。
 2. 在 Android 手机上开启 **USB 调试**，用支持数据传输的 USB 线连接电脑，并在手机上允许该电脑调试。
 3. 在电脑端选 **有线 ADB**。如果连接了多台设备，从 **USB 设备** 列表选择这次要同步的手机。连接成功后，选择 **增量同步** 或 **全量同步**。
+
+如果 USB 有线连接无法使用，可以从 Google 官网下载最新版 Platform-Tools，解压后按第 1 步设置新路径，再刷新设备。桌面内置版也会优先使用设置里的外置 ADB。 [下载最新版 Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
 
 ## 问题反馈
 

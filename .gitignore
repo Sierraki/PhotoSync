@@ -21,3 +21,8 @@
 
 # Windows release artifact.
 !desktop/output/PhotoSync.exe
+
+# Files linked by the README download table.
+!/release/Web/PhotoSync-Web-Windows-x64.exe
+!/release/Desktop/PhotoSync-Windows-x64.exe
+!/release/Android/PhotoSync-Android-2.0-debug.apk

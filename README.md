@@ -1,61 +1,67 @@
 <p align="center">
-  <img src="image/README/1775990295672.png" alt="logo" width="100" />
+  <img src="image/README/1775990295672.png" alt="PhotoSync 图标" width="100">
 </p>
+
 <h1 align="center">PhotoSync</h1>
 
+<p align="center">
+  <strong>把 Android 手机里的照片和视频同步到 Windows 电脑。</strong><br>
+  支持 Wi-Fi 和 USB，电脑端可选桌面版或网页版。
+</p>
 
-一款跨平台的手机相册同步工具。支持通过 **局域网 (Wi-Fi)** 或 **ADB (有线)** 连接，将手机端的照片与视频高速同步至电脑端。
+<p align="center">
+  <a href="#下载与启动"><b>下载 PhotoSync</b></a>
+  ·
+  <a href="#开始同步">使用说明</a>
+  ·
+  <a href="https://github.com/Sierraki/PhotoSync/issues">问题反馈</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Sierraki/PhotoSync/stargazers"><img src="https://img.shields.io/github/stars/Sierraki/PhotoSync?style=flat&amp;label=Stars" alt="GitHub Star 数"></a>
+  <a href="#下载与启动"><img src="https://img.shields.io/badge/Windows-x64-0078d4" alt="支持 Windows x64"></a>
+  <a href="#下载与启动"><img src="https://img.shields.io/badge/Android-8.0%2B-3ddc84" alt="支持 Android 8.0 及以上"></a>
+  <a href="https://github.com/Sierraki/PhotoSync/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-EULA-64748b" alt="用户许可协议"></a>
+</p>
 
 <div align="center">
 
+## 下载与启动
 
-
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Windows-blue)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://makeapullrequest.com)
+| 版本 | 直接下载 | 怎么用 |
+| --- | --- | --- |
+| **Windows 网页端** | [PhotoSync-Web-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Web/PhotoSync-Web-Windows-x64.exe) | 双击启动本地服务，在默认浏览器使用。保持控制台窗口打开，输入 `quit` 可退出。 |
+| **Windows 桌面端** | [PhotoSync-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Desktop/PhotoSync-Windows-x64.exe) | 双击在独立窗口使用。需要 Microsoft Edge WebView2 运行时。 |
+| **Android 手机端** | [PhotoSync-Android-2.0-debug.apk](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Android/PhotoSync-Android-2.0-debug.apk) | Android 8.0 或更高版本可安装。目前提供调试签名试用版。 |
 
 </div>
 
-遇到 BUG 请首先确认软件是否为最新版本。如果确认版本最新且问题依旧存在，请前往 [Issues](https://github.com/Sierraki/PhotoSync/issues) 提交反馈。
+手机安装 APK，电脑从网页版和桌面版中任选一个。两个 Windows 版本共用同一套界面和同步服务。Wi-Fi 同步无需配置 ADB。
 
----
+## 主要功能
 
-## 主要特性
+- 手机 App 支持扫码连接，也可以手动输入电脑地址。
+- 支持增量同步和全量同步。日常备份可用增量同步，想重新检查手机相册时可用全量同步。
+- 电脑端可以查看同步进度、日志、已传输文件和跳过的重复文件。
 
-* **多模连接**：支持局域网链接与 ADB 高速有线传输。
-* **增量同步**：智能识别已同步文件，仅传输新增照片。
+## 开始同步
 
----
+先启动电脑端，在 **应用设置** 中选择并保存 **照片存储路径**，再按所用的连接方式操作。
 
+### Wi-Fi 局域网
 
+1. 把手机和电脑连接到同一个可信的局域网。
+2. 在手机 App 中扫描电脑端 **连接手机** 区域的二维码，或手动输入该区域显示的地址。
+3. 在手机端点击 **测试连接**。连接成功后，选择 **增量同步** 或 **全量同步**。
 
-## 🖥️ 桌面端一键启动
+### USB 有线连接
 
-1. 进入 `desktop/output/` 目录。
-2. 双击 `PhotoSyncServer.exe`，即可直接启动服务器。
+1. 在电脑上解压 Android SDK Platform-Tools。在电脑端 **应用设置 → ADB 路径** 中选择包含 `adb.exe` 的目录并保存。 [下载 Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+2. 在 Android 手机上开启 **USB 调试**，用支持数据传输的 USB 线连接电脑，并在手机上允许该电脑调试。
+3. 在电脑端选 **有线 ADB**。如果连接了多台设备，从 **USB 设备** 列表选择这次要同步的手机。连接成功后，选择 **增量同步** 或 **全量同步**。
 
+## 问题反馈
 
+反馈时请附上 Android 版本、Windows 版本、PhotoSync 版本，以及使用的电脑端入口和连接方式。如果能复现问题，也请附上操作步骤和相关日志。提交前可遮盖本机路径和照片文件名。 [提交 Issue](https://github.com/Sierraki/PhotoSync/issues)
 
-
-
-### A 局域网链接
-
-```
-设置路径：在浏览器界面中，首先设置好电脑端的照片存储路径。
-链接方式：可以把链接复制到手机的输入框上也可以直接扫码链接
-连接测试：在手机 App 上点击测试链接。
-开始同步：连接成功后，在手机上点击开始同步即可。
-```
-
-### B ADB链接(有线)
-
-```
-基础设置：设置电脑端的照片存储路径。
-```
-
-```
-准备连接：
-文件内置了名为ADB的文件夹，在网页里的ADB路径指向该文件夹。
-在手机上打开 USB 调试，并使用数据线连接电脑。
-开始同步：在手机 App 点击测试链接，成功后点击开始同步。
-```
+PhotoSync 由 Sierraki 创建。

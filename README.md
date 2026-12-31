@@ -63,6 +63,8 @@ USB 同步使用 Android SDK Platform-Tools 中的 ADB。
 - **Windows 网页端**需要自行下载并解压 Platform-Tools，再在 **应用设置 → ADB 路径** 中选择包含 `adb.exe` 的文件夹。 [下载 Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
 - **Windows 桌面端**内置固定版本的 Platform-Tools（36.0.2）。桌面端优先使用你设置的外部 ADB。未设置外部路径、路径无效或在指定位置找不到 `adb.exe` 时，会自动使用内置 ADB。
 
+仓库源码不包含 Platform-Tools。自行构建桌面版时，安装 Platform-Tools 并在设置中指定 `adb.exe` 路径，或将 `adb.exe` 所在目录加入系统 PATH。已发布的桌面安装包仍包含内置版本。
+
 1. 在 Android 手机上开启 **USB 调试**，用支持数据传输的 USB 线连接电脑，并在手机上允许该电脑调试。
 2. 在电脑端选 **有线 ADB**。如果连接了多台设备，从 **USB 设备** 列表选择这次要同步的手机。
 3. 连接成功后，选择 **增量同步** 或 **全量同步**。

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" {% if ui_theme %}data-theme="{{ ui_theme }}" {% endif %} data-preferred-conn="{{ preferred_conn_type }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#415f91">
+    <title>PhotoSync</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=69">
+</head>
+<body class="desktop-app">
+    <div class="app-shell single-page-shell">
+        <main class="app-main">
+            <header class="app-toolbar">
+                <div class="toolbar-brand">
+                    <div class="brand-mark">P</div>
+                    <div><p class="eyebrow">PhotoSync</p><h1>相册同步</h1></div>
+                </div>
+                <div class="toolbar-actions">
+                    <span class="toolbar-status"><span class="status-led"></span><span id="toolbar-status-text">服务在线</span></span>
+                    <button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">◐</button>
+                </div>
+            </header>
+
+            <div class="workspace" id="workspace">
+                <div class="content-columns">
+                    <div class="primary-column">
+                <section class="hero-strip">
+                    <div>
+                        <p class="eyebrow">当前连接</p>
+                        <div class="hero-status"><span class="status-led large"></span><strong id="connection-status">未连接</strong></div>
+                        <p class="hero-subtitle">选择手机连接方式，然后开始一次同步。</p>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn primary-action" id="btn-sync-incremental" onclick="requestSync('incremental')">增量同步</button>
+                        <button class="btn btn-secondary" id="btn-sync-full" onclick="requestSync('full')">全量同步</button>
+                    </div>
+                </section>
+
+                <div class="workspace-grid">
+                    <section class="work-panel connect-panel">
+                        <div class="panel-heading"><div><p class="eyebrow">快速连接</p><h2>连接手机</h2></div></div>
+                        <p class="desc">在手机 App 中输入地址，或使用二维码快速连接。</p>
+                        <div class="connect-layout">
+                            <div class="address-box" id="address-box" onclick="copyAddress()" title="点击复制"><span id="server-url">加载中...</span></div>
+                            <img id="qrcode-img" src="/api/qrcode" alt="扫码连接" class="qrcode">
+                        </div>
+                        <div class="connection-meta"><span>连接方式</span><strong id="connection-method">-</strong></div>
+                    </section>
+
+                    <section class="work-panel sync-status-panel" id="sync-panel">
+                        <div class="panel-heading"><div><p class="eyebrow">实时监控</p><h2>同步状态</h2></div></div>
+                        <div class="sync-stats-row">
+                            <div class="metric"><span>电脑端照片</span><strong id="sync-pc-total">0</strong></div>
+                            <div class="metric"><span>已扫描</span><strong id="sync-scanned">0</strong></div>
+                            <div class="metric"><span>手机端照片</span><strong id="sync-need-sync">0</strong></div>
+                            <div class="metric"><span>已同步</span><strong id="sync-synced">0</strong></div>
+                            <div class="metric"><span>同步模式</span><strong id="sync-mode">-</strong></div>
+                            <div class="metric"><span>速度</span><strong id="sync-speed">0</strong></div>
+                        </div>
+                        <div class="sync-status-row"><span class="dot gray" id="sync-dot"></span><span id="sync-status-text">等待同步...</span></div>
+                        <div id="sync-progress-area" style="display:none;"><div class="progress-bar-wrap"><div class="progress-bar" id="sync-progress-bar" style="width:0%"></div></div><p class="sync-info" id="sync-progress-text">准备中...</p></div>
+                        <div class="sync-log-shell"><div class="log-box" id="wifi-sync-log">等待同步日志...</div></div>
+                    </section>
+                </div>
+
+                <section class="work-panel settings-panel" id="settings">
+                    <div class="panel-heading"><div><p class="eyebrow">本机配置</p><h2>应用设置</h2></div></div>
+                    <div class="settings-grid">
+                        <div class="setting-row"><label>连接方式</label><div class="input-group mode-group"><button id="btn-wifi" class="btn {% if preferred_conn_type == 'wifi' %}btn-success{% endif %}" onclick="testConnectionType('wifi')">WiFi 局域网</button><button id="btn-adb" class="btn {% if preferred_conn_type == 'adb' %}btn-success{% endif %}" onclick="testConnectionType('adb')">有线 ADB</button></div><span id="connection-test-status" class="hint"></span></div>
+                        <div class="setting-row"><label>服务器端口</label><div class="input-group"><input type="number" id="server-port-input" min="1024" max="65535"><button type="button" class="btn" onclick="savePort()">保存并重启</button></div></div>
+                        <div class="setting-row"><label>照片存储路径</label><div class="input-group"><input type="text" id="storage-path-input" placeholder="输入或选择文件夹路径"><button class="btn" onclick="browseFolder()">浏览...</button><button class="btn btn-secondary" onclick="savePath()">保存</button></div></div>
+                        <div class="setting-row"><label>ADB 路径</label><div class="input-group"><input type="text" id="adb-folder-input" placeholder="选择 adb.exe 所在文件夹"><button class="btn" onclick="browseAdbFolder()">浏览...</button><button class="btn btn-secondary" onclick="saveAdbFolder()">保存</button></div><span id="adb-folder-status" class="adb-status-hint"></span></div>
+                        <div class="setting-row usb-setting-row" id="usb-settings"><label>USB 设备</label><div class="input-group"><select id="adb-device-select" onchange="onDeviceSelected()" {% if preferred_conn_type != 'adb' %}disabled{% endif %}><option value="">-- 选择设备 --</option></select><button class="btn" onclick="refreshDevices()" {% if preferred_conn_type != 'adb' %}disabled{% endif %}>刷新设备</button></div><span id="adb-reverse-status" class="hint"></span></div>
+                    </div>
+                </section>
+
+                    </div>
+
+                    <section class="activity-grid" id="activity">
+                        <section class="work-panel activity-panel"><div class="panel-heading"><div><p class="eyebrow">已完成</p><h2>本次同步 <span class="badge" id="sync-count">0</span></h2></div></div><div class="recent-photos-list" id="recent-photos-list"><div class="empty-state"><p>暂无同步的照片</p><p class="hint">同步开始后显示</p></div></div></section>
+                        <section class="work-panel activity-panel"><div class="panel-heading"><div><p class="eyebrow">已跳过</p><h2>重复照片 <span class="badge" id="photo-count">0</span></h2></div></div><div class="photo-grid" id="photo-grid"><div class="empty-state"><p>暂无跳过的照片</p><p class="hint">仅显示本次同步产生的跳过</p></div></div></section>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="legacy-compat" aria-hidden="true">
+        <input id="adb-path-input" type="text" tabindex="-1">
+        <input id="adb-upload-input" type="file" tabindex="-1">
+        <span id="adb-upload-status"></span>
+        <div id="alt-urls"><div id="alt-urls-list"></div></div>
+        <select id="connection-type-select" tabindex="-1"><option value="wifi">wifi</option><option value="adb">adb</option></select>
+        <span id="connection-type-status"></span>
+        <span id="copy-toast"></span>
+        <span id="last-sync"></span>
+        <span id="scan-status"></span>
+        <span id="total-synced"></span>
+    </div>
+    <script src="/static/js/app.js?v=69"></script>
+</body>
+</html>

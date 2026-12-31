@@ -1,28 +1,47 @@
-# Release-only repository: ignore every file by default.
+# Ignore everything unless a specific project file is listed below.
 *
 
-# Allow Git to traverse directories while files remain ignored.
+# Let Git reach directories while file rules are evaluated.
 !*/
 !**/
 
-# Repository metadata and documentation.
-!/.gitignore
+# Public documentation and selected build/release metadata.
 !/README.md
-!/desktop/README.md
-!/LICENSE
-!/LICENSE.*
-!/CHANGELOG.md
+!/LICENSE.md
+!/desktop/config.example.json
+!/.gitignore
+!/.github/workflows/release.yml
 
-# Android release artifact.
-!PhotoSync.apk
+# Current desktop app and shared browser/server source.
+!/desktop/app.ico
+!/desktop/build.py
+!/desktop/browser_app.py
+!/desktop/desktop_app.py
+!/desktop/requirements.txt
+!/desktop/app_server/__init__.py
+!/desktop/app_server/main.py
+!/desktop/app_server/templates/index.html
+!/desktop/app_server/static/css/style.css
+!/desktop/app_server/static/js/app.js
 
-# Images used by the release documentation.
-!image/**
+# Android source and the Gradle files needed to build it.
+!/android/build.gradle.kts
+!/android/settings.gradle.kts
+!/android/gradle.properties
+!/android/gradle/wrapper/gradle-wrapper.jar
+!/android/gradle/wrapper/gradle-wrapper.properties
+!/android/gradlew
+!/android/gradlew.bat
+!/android/app/build.gradle.kts
+!/android/app/src/**
 
-# Windows release artifact.
-!desktop/output/PhotoSync.exe
+# The one image referenced by the README.
+!/image/README/1775990295672.png
 
-# Files linked by the README download table.
+# Existing direct-download artifacts.
+!/PhotoSync.apk
+!/desktop/output/PhotoSync.exe
 !/release/Web/PhotoSync-Web-Windows-x64.exe
-!/release/Desktop/PhotoSync-Windows-x64.exe
 !/release/Android/PhotoSync-Android-2.0-debug.apk
+
+# Local caches, user configuration, photos, databases and generated output remain ignored.

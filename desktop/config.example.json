@@ -1,0 +1,12 @@
+{
+  "storage_path": "",
+  "connection_type": "wifi",
+  "server_port": 8920,
+  "upload_rate_limit_kbps": 0,
+  "ui_theme": "",
+  "tls_enabled": false,
+  "tls_cert_file": "",
+  "tls_key_file": "",
+  "enforce_https": false,
+  "adb_path": ""
+}

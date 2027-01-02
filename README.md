@@ -30,15 +30,15 @@
 
 ## 下载与启动
 
-| 版本 | 直接下载 | 怎么用 |
+| 版本 | 最新 Release 附件 | 怎么用 |
 | --- | --- | --- |
-| **Windows&nbsp;网&#8288;页&#8288;端** | [PhotoSync-Windows-Web-x64.exe](https://github.com/Sierraki/PhotoSync/releases/latest/download/PhotoSync-Windows-Web-x64.exe) | 双击启动本地服务，在默认浏览器使用。保持控制台窗口打开，输入 `quit` 可退出。 |
-| **Windows&nbsp;桌&#8288;面&#8288;端** | [PhotoSync-Windows-Desktop-x64.exe](https://github.com/Sierraki/PhotoSync/releases/latest/download/PhotoSync-Windows-Desktop-x64.exe) | 双击在独立窗口使用。需要 Microsoft Edge WebView2 运行时。 |
-| **Android&nbsp;手&#8288;机&#8288;端** | [PhotoSync-Android.apk](https://github.com/Sierraki/PhotoSync/releases/latest/download/PhotoSync-Android.apk) | Android 8.0 或更高版本可安装。目前提供调试签名试用版。 |
+| **Windows&nbsp;网&#8288;页&#8288;端** | [打开最新版 Release](https://github.com/Sierraki/PhotoSync/releases/latest) | 下载该页的 `PhotoSync-Windows-Web-x64-<版本>.exe`。双击启动本地服务，在默认浏览器使用。 |
+| **Windows&nbsp;桌&#8288;面&#8288;端** | [打开最新版 Release](https://github.com/Sierraki/PhotoSync/releases/latest) | 下载该页的 `PhotoSync-Windows-Desktop-x64-<版本>.exe`。双击在独立窗口使用，需要 Microsoft Edge WebView2 运行时。 |
+| **Android&nbsp;手&#8288;机&#8288;端** | [打开最新版 Release](https://github.com/Sierraki/PhotoSync/releases/latest) | 下载该页的 `PhotoSync-Android-<版本>.apk`。Android 8.0 或更高版本可安装，目前提供调试签名试用版。 |
 
 </div>
 
-上表直接下载最新版。发布页的附件会标明各端版本号。手机安装 APK，电脑从网页版和桌面版中任选一个。两个 Windows 版本共用同一套界面和同步服务。Wi-Fi 同步无需配置 ADB。 [查看发布记录](https://github.com/Sierraki/PhotoSync/releases)
+README 链接进入最新发布页，三个带版本号的文件直接列在该页面的 **Assets** 中供下载。每个 Release 只放这三个安装包，不另外上传无版本号的副本。手机安装 APK，电脑从网页版和桌面版中任选一个。两个 Windows 版本共用同一套界面和同步服务。Wi-Fi 同步无需配置 ADB。
 
 ## 主要功能
 
@@ -79,7 +79,7 @@ USB 同步使用 Android SDK Platform-Tools 中的 ADB。
 - Windows 桌面端在 `release/Desktop/`，例如 `PhotoSync-Windows-Desktop-x64-1.0.0.exe`
 - Windows 网页端在 `release/Web/`，例如 `PhotoSync-Windows-Web-x64-1.0.0.exe`
 
-GitHub Actions 会把三个文件发布到一个新的 Release，并上传固定名称的副本供 README 的最新版链接使用。下载量徽章统计 Release 附件累计下载次数。只更新源码时，下载包继续沿用上次发布的版本。
+GitHub Actions 会把三个带版本号的文件上传到 Release 草稿。维护者检查附件后，在 GitHub 上手动发布。下载量徽章统计 Release 附件累计下载次数。只更新源码时，下载包继续沿用上次发布的版本。
 
 ## 问题反馈
 

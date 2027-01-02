@@ -1,0 +1,96 @@
+name: Publish PhotoSync downloads
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release/Android/PhotoSync-Android-*.apk'
+      - 'release/Desktop/PhotoSync-Windows-Desktop-x64-*.exe'
+      - 'release/Web/PhotoSync-Windows-Web-x64-*.exe'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: photosync-download-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Publish the three prepared packages
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          android=(release/Android/PhotoSync-Android-[0-9]*.apk)
+          desktop=(release/Desktop/PhotoSync-Windows-Desktop-x64-[0-9]*.exe)
+          web=(release/Web/PhotoSync-Windows-Web-x64-[0-9]*.exe)
+          if (( ${#android[@]} != 1 || ${#desktop[@]} != 1 || ${#web[@]} != 1 )); then
+            echo "Keep one versioned package in each release folder." >&2
+            exit 1
+          fi
+          assets=("${android[0]}" "${desktop[0]}" "${web[0]}")
+          aliases=(
+            PhotoSync-Android.apk
+            PhotoSync-Windows-Desktop-x64.exe
+            PhotoSync-Windows-Web-x64.exe
+          )
+          for asset in "${assets[@]}"; do
+            test -s "$asset"
+          done
+
+          commit=$(git rev-parse HEAD)
+          tag="downloads-${commit:0:12}"
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name' 2>/dev/null || true)
+          if [[ "$latest" == downloads-* ]] && git rev-parse --verify -q "refs/tags/$latest" >/dev/null; then
+            if git diff --quiet "refs/tags/$latest" "$commit" -- release/Android release/Desktop release/Web; then
+              echo "The downloadable packages match the latest release."
+              exit 0
+            fi
+          fi
+
+          if state=$(gh release view "$tag" --json isDraft --jq '.isDraft' 2>/dev/null); then
+            if [[ "$state" == false ]]; then
+              echo "This commit already has a published release."
+              exit 0
+            fi
+          else
+            gh release create "$tag" --draft --target "$commit" \
+              --title "PhotoSync 下载 · ${commit:0:12}" --notes-file - <<'NOTES'
+          ## 下载
+
+          - `PhotoSync-Android.apk` 用于 Android 手机，当前为调试签名试用包。
+          - `PhotoSync-Windows-Desktop-x64.exe` 是 Windows 桌面端。
+          - `PhotoSync-Windows-Web-x64.exe` 是 Windows 网页端。
+
+          手机安装 APK，电脑从两个 Windows 版本中选一个。安装要求和 USB 连接说明见 [README](https://github.com/Sierraki/PhotoSync#下载与启动)。
+          NOTES
+          fi
+
+          # Keep stable filenames for the latest download links in the README.
+          alias_dir=$(mktemp -d)
+          upload=("${assets[@]}")
+          for i in "${!aliases[@]}"; do
+            alias_path="$alias_dir/${aliases[i]}"
+            cp -- "${assets[i]}" "$alias_path"
+            upload+=("$alias_path")
+          done
+          gh release upload "$tag" "${upload[@]}" --clobber
+          expected=$(printf '%s\n' "${upload[@]##*/}" | sort)
+          actual=$(gh release view "$tag" --json assets --jq '.assets[] | select(.state == "uploaded") | .name' | sort)
+          if [[ "$actual" != "$expected" ]]; then
+            echo "The Release does not contain the expected packages and download aliases." >&2
+            exit 1
+          fi
+          gh release edit "$tag" --draft=false --latest

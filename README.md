@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#下载与启动"><b>下载 PhotoSync</b></a>
+  <a href="https://github.com/Sierraki/PhotoSync/releases/latest"><b>下载 PhotoSync</b></a>
   ·
   <a href="#开始同步">使用说明</a>
   ·
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="#下载与启动"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E9%87%8F-%E6%9A%82%E6%97%A0%E7%BB%9F%E8%AE%A1-64748b" alt="下载量暂无统计"></a>
+  <a href="https://github.com/Sierraki/PhotoSync/releases"><img src="https://img.shields.io/github/downloads/Sierraki/PhotoSync/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F" alt="GitHub Release 附件累计下载量"></a>
   <a href="https://github.com/Sierraki/PhotoSync/commits/main/"><img src="https://img.shields.io/github/last-commit/Sierraki/PhotoSync/main?display_timestamp=committer&amp;label=%E6%9C%80%E5%90%8E%E6%9B%B4%E6%96%B0" alt="最后更新"></a>
   <a href="https://github.com/Sierraki/PhotoSync/stargazers"><img src="https://img.shields.io/github/stars/Sierraki/PhotoSync?style=flat&amp;label=Stars" alt="GitHub Star 数"></a>
   <a href="#下载与启动"><img src="https://img.shields.io/badge/Windows-x64-0078d4" alt="支持 Windows x64"></a>
@@ -32,13 +32,13 @@
 
 | 版本 | 直接下载 | 怎么用 |
 | --- | --- | --- |
-| **Windows&nbsp;网&#8288;页&#8288;端** | [PhotoSync-Web-Windows-x64.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Web/PhotoSync-Web-Windows-x64.exe) | 双击启动本地服务，在默认浏览器使用。保持控制台窗口打开，输入 `quit` 可退出。 |
-| **Windows&nbsp;桌&#8288;面&#8288;端** | [PhotoSync.exe](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/desktop/output/PhotoSync.exe) | 双击在独立窗口使用。需要 Microsoft Edge WebView2 运行时。 |
-| **Android&nbsp;手&#8288;机&#8288;端** | [PhotoSync-Android-2.0-debug.apk](https://github.com/Sierraki/PhotoSync/raw/refs/heads/main/release/Android/PhotoSync-Android-2.0-debug.apk) | Android 8.0 或更高版本可安装。目前提供调试签名试用版。 |
+| **Windows&nbsp;网&#8288;页&#8288;端** | [PhotoSync-Windows-Web-x64.exe](https://github.com/Sierraki/PhotoSync/releases/latest/download/PhotoSync-Windows-Web-x64.exe) | 双击启动本地服务，在默认浏览器使用。保持控制台窗口打开，输入 `quit` 可退出。 |
+| **Windows&nbsp;桌&#8288;面&#8288;端** | [PhotoSync-Windows-Desktop-x64.exe](https://github.com/Sierraki/PhotoSync/releases/latest/download/PhotoSync-Windows-Desktop-x64.exe) | 双击在独立窗口使用。需要 Microsoft Edge WebView2 运行时。 |
+| **Android&nbsp;手&#8288;机&#8288;端** | [PhotoSync-Android.apk](https://github.com/Sierraki/PhotoSync/releases/latest/download/PhotoSync-Android.apk) | Android 8.0 或更高版本可安装。目前提供调试签名试用版。 |
 
 </div>
 
-手机安装 APK，电脑从网页版和桌面版中任选一个。两个 Windows 版本共用同一套界面和同步服务。Wi-Fi 同步无需配置 ADB。
+上表直接下载最新版。发布页的附件会标明各端版本号。手机安装 APK，电脑从网页版和桌面版中任选一个。两个 Windows 版本共用同一套界面和同步服务。Wi-Fi 同步无需配置 ADB。 [查看发布记录](https://github.com/Sierraki/PhotoSync/releases)
 
 ## 主要功能
 
@@ -70,6 +70,16 @@ USB 同步使用 Android SDK Platform-Tools 中的 ADB。
 3. 连接成功后，选择 **增量同步** 或 **全量同步**。
 
 如果 USB 连接仍然失败，可以下载新版 Platform-Tools，解压后在 **应用设置 → ADB 路径** 中选择新版 `adb.exe` 所在的文件夹，保存后刷新设备。 [下载最新版 Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+
+## 更新下载包
+
+用 `packing/` 里的脚本打包，成品文件名会带上版本号。每个目录保留一个待发布包，提交并推送到 `main`。只更新其中一个包时，另外两个沿用各自目录里的文件。
+
+- Android 手机端在 `release/Android/`，例如 `PhotoSync-Android-2.0.apk`
+- Windows 桌面端在 `release/Desktop/`，例如 `PhotoSync-Windows-Desktop-x64-1.0.0.exe`
+- Windows 网页端在 `release/Web/`，例如 `PhotoSync-Windows-Web-x64-1.0.0.exe`
+
+GitHub Actions 会把三个文件发布到一个新的 Release，并上传固定名称的副本供 README 的最新版链接使用。下载量徽章统计 Release 附件累计下载次数。只更新源码时，下载包继续沿用上次发布的版本。
 
 ## 问题反馈
 

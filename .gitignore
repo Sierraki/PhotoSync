@@ -41,7 +41,16 @@
 # Existing direct-download artifacts.
 !/PhotoSync.apk
 !/desktop/output/PhotoSync.exe
-!/release/Web/PhotoSync-Web-Windows-x64.exe
-!/release/Android/PhotoSync-Android-2.0-debug.apk
 
 # Local caches, user configuration, photos, databases and generated output remain ignored.
+
+# Versioned binaries consumed by the release workflow.
+!/release/Android/PhotoSync-Android-[0-9]*.apk
+!/release/Desktop/PhotoSync-Windows-Desktop-x64-[0-9]*.exe
+!/release/Web/PhotoSync-Windows-Web-x64-[0-9]*.exe
+
+# Local publishing notes and runtime data.
+/更新与发布流程.md
+/memo.md
+/OPEN_SOURCE_PLAN.md
+/release/**/config.json
